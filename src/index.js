@@ -18,15 +18,30 @@ const { meetingRouter } = require("./routes/meetingRoutes");
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, {
-  cors: {
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    methods: ["GET", "POST"],
-  },
-});
-
 const port = process.env.PORT || 3030;
 const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
+const allowedOrigins = [
+  clientUrl,
+  ...(process.env.CLIENT_URLS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error(`Origin ${origin} is not allowed by CORS.`));
+  },
+  methods: ["GET", "POST"],
+};
+const io = new Server(server, {
+  cors: corsOptions,
+});
+
 const users = {};
 
 const emitParticipants = (roomID) => {
@@ -36,6 +51,7 @@ const emitParticipants = (roomID) => {
 const peerServer = ExpressPeerServer(server, {
   debug: true,
   path: "/",
+  corsOptions,
 });
 
 const connectDatabase = async () => {
