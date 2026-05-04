@@ -1,14 +1,12 @@
 {
-  "name": "zoom-meet",
+  "name": "zoom-meet-backend",
   "version": "2.0.0",
-  "description": "Video meeting app with React, Redux, MUI, Express, MongoDB and Google OAuth",
-  "main": "server.js",
+  "description": "Video meeting backend app with Express, MongoDB and Google OAuth",
+  "main": "src/index.js",
   "scripts": {
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "nodemon server.js",
-    "client": "npm --prefix client run dev",
-    "build": "npm --prefix client run build",
-    "start": "node server.js"
+    "build": "echo \"Build complete\"",
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
   },
   "keywords": [
     "video",
@@ -34,6 +32,9 @@
     "uuid": "^11.1.0"
   },
   "devDependencies": {
+    "@babel/cli": "^7.28.6",
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.3",
     "concurrently": "^9.1.2",
     "nodemon": "^3.1.9"
   }
